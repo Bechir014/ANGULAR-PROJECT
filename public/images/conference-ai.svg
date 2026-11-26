@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Intelligence artificielle</title><desc id="desc">Illustration abstraite d'une personne et d'un réseau numérique.</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#312b72"/><stop offset="1" stop-color="#9a78ef"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/><circle cx="650" cy="90" r="170" fill="#f4876f" opacity=".8"/>
+  <g stroke="#fff" stroke-width="3" opacity=".45"><path d="M90 130l150 80 145-120 135 125 150-70" fill="none"/><circle cx="90" cy="130" r="9" fill="#fff"/><circle cx="240" cy="210" r="9" fill="#fff"/><circle cx="385" cy="90" r="9" fill="#fff"/><circle cx="520" cy="215" r="9" fill="#fff"/></g>
+  <circle cx="355" cy="260" r="62" fill="#bf755e"/><path d="M248 500c3-116 34-184 112-184s121 72 124 184" fill="#17213c"/><path d="M320 235c15-63 95-64 105 11-29-4-57-17-76-41-7 17-16 26-29 30z" fill="#251c28"/>
+  <g fill="#fff" opacity=".75"><circle cx="105" cy="380" r="8"/><circle cx="615" cy="355" r="12"/><circle cx="690" cy="285" r="6"/></g>
+</svg>
+

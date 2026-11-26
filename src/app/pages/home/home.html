@@ -1,0 +1,102 @@
+<section class="hero overflow-hidden" id="accueil">
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <p class="eyebrow mb-3"><span></span> La rencontre des esprits curieux</p>
+        <h1 class="display-title mb-4">Les idées qui changent<br>le monde commencent <em>ici.</em></h1>
+        <p class="hero-copy mb-4">Découvrez des conférences inspirantes, rencontrez des experts passionnés et donnez une nouvelle dimension à vos idées.</p>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-primary btn-lg px-4" href="#conferences">Voir les conférences</a>
+          <span class="trust-copy"><strong>+1 200</strong> participants déjà inscrits</span>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block" aria-hidden="true">
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="speaker-card">
+            <span class="speaker-label">PROCHAINE SESSION</span>
+            <div class="speaker-visual">
+              <span class="bubble bubble-one"></span>
+              <span class="bubble bubble-two"></span>
+              <div class="person"><span></span></div>
+            </div>
+            <strong>Design × Technologie</strong>
+            <small>12 décembre · Tunis</small>
+          </div>
+          <span class="floating-note note-one">4 villes</span>
+          <span class="floating-note note-two">Experts locaux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="conferences-section" id="conferences">
+  <div class="container">
+    <div class="section-heading d-md-flex justify-content-between align-items-end gap-4 mb-5">
+      <div>
+        <p class="section-kicker mb-2">À NE PAS MANQUER</p>
+        <h2 class="mb-0">Prochaines conférences</h2>
+      </div>
+      <p class="section-intro mb-0 mt-3 mt-md-0">Des rendez-vous sélectionnés pour apprendre, échanger et avancer ensemble.</p>
+    </div>
+
+    <div class="row g-4">
+      @for (conference of conferences(); track conference.id) {
+        <article class="col-md-6 col-xl-3">
+          <div class="conference-card h-100">
+            <div class="image-wrap">
+              <img [src]="conference.picture" [alt]="'Illustration — ' + conference.title" class="conference-image">
+              <span class="category-badge">{{ conference.category }}</span>
+            </div>
+            <div class="card-content d-flex flex-column">
+              <h3>{{ conference.title }}</h3>
+              <div class="conference-meta">
+                <p>
+                  <span class="meta-icon" aria-hidden="true">◆</span>
+                  <span>{{ conference.date }}</span>
+                </p>
+                <p>
+                  <span class="meta-icon" aria-hidden="true">●</span>
+                  <span>{{ conference.adress }}</span>
+                </p>
+              </div>
+              <div class="card-footer-row mt-auto">
+                @if (conference.available_Places > 0) {
+                  <span class="places" [class.places-low]="conference.available_Places < 10">
+                    <i></i>{{ conference.available_Places }} places
+                  </span>
+                  <a href="#contact" class="card-link" [attr.aria-label]="'Réserver pour ' + conference.title">Réserver <span>→</span></a>
+                } @else {
+                  <span class="places places-full"><i></i> Complet</span>
+                  <span class="card-link disabled">Indisponible</span>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="text-center text-secondary">Aucune conférence programmée.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="apropos">
+  <div class="container">
+    <div class="about-panel">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-8">
+          <p class="section-kicker text-white-50 mb-2">APPRENDRE · RENCONTRER · CRÉER</p>
+          <h2 class="text-white mb-3">Plus qu’un événement, une communauté.</h2>
+          <p class="mb-0">Notre mission est de rapprocher les talents, les idées et les opportunités qui font avancer l’écosystème numérique tunisien.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="#contact" class="btn btn-light btn-lg px-4">Rejoindre la communauté</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
