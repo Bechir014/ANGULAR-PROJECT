@@ -1,16 +1,20 @@
-# Conf. — plateforme de conférences
+# Conf. — conférences et organisateurs
 
-Projet Angular réalisé pour l’atelier « Manipulation de composants avec Signals ».
+Projet Angular 21 réalisé dans le cadre de l’atelier « Les organisateurs des conférences ».
 
-![Aperçu de la page Home](docs/capture-home.png)
+![Aperçu du nouvel atelier](docs/capture-workshop-home.png)
 
 ## Fonctionnalités
 
-- composant racine qui assemble `Header`, `Home` et `Footer` ;
-- liste statique typée de conférences stockée dans un Signal ;
-- rendu avec la syntaxe moderne Angular `@for` et `@if` ;
-- interface responsive basée sur Bootstrap 5 ;
-- images locales, navigation accessible et footer complet.
+- modèle `Organizer` avec identifiant, nom, email, photo et université ;
+- composant `OrganizerList` affiché sous forme de cards responsives ;
+- compteur dynamique du nombre d’organisateurs ;
+- emails cliquables avec des liens `mailto:` ;
+- modèle `Conference` contenant une liste d’organisateurs ;
+- affichage des organisateurs avec un `@for` imbriqué ;
+- état `@empty` avec le message « Aucun organisateur » ;
+- gestion des places disponibles et participation ;
+- interface responsive basée sur Bootstrap 5.
 
 ## Démarrage
 
@@ -21,11 +25,21 @@ npm start
 
 Ouvrir ensuite `http://localhost:4200`.
 
-Les captures desktop et mobile sont disponibles dans le dossier [`docs`](docs/).
+## Structure principale
 
-## Build de production
+```text
+src/app/
+├── components/organizer-list/
+├── data/organizers.ts
+├── models/conference.ts
+├── models/organizer.ts
+└── pages/home/
+```
+
+Les images locales se trouvent dans `public/images/` et les captures de remise dans `docs/`.
+
+## Vérification
 
 ```bash
 npm run build
 ```
-

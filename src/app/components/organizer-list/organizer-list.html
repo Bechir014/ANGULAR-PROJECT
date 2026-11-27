@@ -1,0 +1,33 @@
+<section class="organizers-section" id="organisateurs">
+  <div class="container">
+    <div class="section-heading d-lg-flex justify-content-between align-items-end gap-4 mb-5">
+      <div>
+        <p class="section-kicker mb-2">LES VISAGES DERRIÈRE LES ÉVÉNEMENTS</p>
+        <h2 class="mb-0">Organisateurs <span>({{ organizers.length }})</span></h2>
+      </div>
+      <p class="section-intro mb-0 mt-3 mt-lg-0">
+        Une équipe passionnée qui imagine des rencontres utiles, humaines et mémorables.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      @for (organizer of organizers; track organizer.id) {
+        <article class="col-sm-6 col-xl-3">
+          <div class="organizer-card h-100">
+            <div class="portrait-wrap">
+              <img [src]="organizer.picture" [alt]="'Portrait de ' + organizer.name">
+              <span class="university-badge">{{ organizer.university }}</span>
+            </div>
+            <div class="organizer-content">
+              <p class="role mb-2">ORGANISATEUR·RICE</p>
+              <h3>{{ organizer.name }}</h3>
+              <a [href]="'mailto:' + organizer.email" [attr.aria-label]="'Écrire à ' + organizer.name">
+                <span aria-hidden="true">&#64;</span> {{ organizer.email }}
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
