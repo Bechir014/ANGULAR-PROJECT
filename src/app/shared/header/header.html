@@ -1,7 +1,7 @@
 <header class="site-header">
   <nav class="navbar navbar-expand-lg" aria-label="Navigation principale">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#accueil" aria-label="Conférences, accueil">
+      <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" fragment="accueil" aria-label="Conférences, accueil">
         <span class="brand-mark" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
@@ -16,12 +16,12 @@
 
       <div class="collapse navbar-collapse" id="mainNavigation">
         <ul class="navbar-nav mx-auto gap-lg-4">
-          <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#conferences">Conférences</a></li>
-          <li class="nav-item"><a class="nav-link" href="#organisateurs">Organisateurs</a></li>
-          <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+          <li class="nav-item"><a class="nav-link active" routerLink="/" fragment="accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/" fragment="conferences">Conférences</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/" fragment="organisateurs">Organisateurs</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/" fragment="apropos">À propos</a></li>
         </ul>
-        <a class="btn btn-primary px-4 mt-3 mt-lg-0" href="#conferences">Explorer</a>
+        <a class="btn btn-primary px-4 mt-3 mt-lg-0" routerLink="/" fragment="conferences">Explorer</a>
       </div>
     </div>
   </nav>

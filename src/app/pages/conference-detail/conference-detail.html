@@ -1,0 +1,49 @@
+<section class="detail-page">
+  <div class="container py-5">
+    <a class="back-link" routerLink="/" fragment="conferences">← Retour aux conférences</a>
+
+    @if (conference(); as item) {
+      <article class="detail-card mt-4">
+        <div class="detail-image-wrap">
+          <img class="detail-image" [src]="item.picture" [alt]="'Illustration — ' + item.title">
+        </div>
+        <div class="detail-content">
+          <span class="category-badge">{{ item.category }}</span>
+          <h1 class="mt-3">{{ item.title }}</h1>
+          <p class="detail-description">{{ item.description }}</p>
+          <div class="detail-meta">
+            <p><span class="meta-icon" aria-hidden="true">◆</span>{{ item.date }}</p>
+            <p><span class="meta-icon" aria-hidden="true">●</span>{{ item.address }}</p>
+            @if (availablePlaces(item) > 0) {
+              <p class="places" [class.places-low]="availablePlaces(item) < 10">
+                <i></i>{{ availablePlaces(item) }} places disponibles
+              </p>
+            } @else {
+              <p class="places places-full"><i></i>Complet</p>
+            }
+          </div>
+          <div class="organizers-block">
+            <h2>Organisée par</h2>
+            @for (organizer of item.organizers; track organizer.id) {
+              <div class="organizer-detail">
+                <img [src]="organizer.picture" [alt]="organizer.name">
+                <div>
+                  <strong>{{ organizer.name }}</strong>
+                  <span>{{ organizer.university }}</span>
+                </div>
+              </div>
+            } @empty {
+              <p class="no-organizers">Aucun organisateur renseigné.</p>
+            }
+          </div>
+        </div>
+      </article>
+    } @else {
+      <div class="not-found mt-4">
+        <h1>Conférence introuvable</h1>
+        <p>Cette conférence n’existe pas ou son identifiant est invalide.</p>
+        <a class="btn btn-primary px-4" routerLink="/" fragment="conferences">Retour aux conférences</a>
+      </div>
+    }
+  </div>
+</section>

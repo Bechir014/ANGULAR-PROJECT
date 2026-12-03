@@ -293,6 +293,15 @@
   line-height: 1.3;
 }
 
+.conference-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.conference-title-link:hover {
+  color: var(--brand);
+}
+
 .conference-description {
   min-height: 4.7rem;
   margin-bottom: 1rem;

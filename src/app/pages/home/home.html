@@ -51,7 +51,7 @@
               <span class="category-badge">{{ conference.category }}</span>
             </div>
             <div class="card-content d-flex flex-column">
-              <h3>{{ conference.title }}</h3>
+              <h3><a class="conference-title-link" [routerLink]="['/conference', conference.id]">{{ conference.title }}</a></h3>
               <p class="conference-description">{{ conference.description }}</p>
               <div class="conference-meta">
                 <p><span class="meta-icon" aria-hidden="true">◆</span><span>{{ conference.date }}</span></p>
